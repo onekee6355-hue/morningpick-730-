@@ -46,29 +46,43 @@ def main():
             })
 
     results.sort(key=lambda x: x["change_pct"], reverse=True)
-    top = results[0]
+    top2 = results[:2]
     today_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    # JSON 저장 (웹앱 연동용)
+    # JSON 저장 (웹앱 연동용: 기존 호환성을 위해 top_sector는 유지하고 top_sectors 추가)
     with open("latest_briefing.json", "w", encoding="utf-8") as f:
-        json.dump({"updated_at": today_str, "sectors": results, "top_sector": top}, f, ensure_ascii=False, indent=2)
+        json.dump(
+            {
+                "updated_at": today_str,
+                "sectors": results,
+                "top_sector": top2[0],
+                "top_sectors": top2
+            },
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
 
     # 텔레그램 메시지 생성 및 발송
     lines = [
         f"🌅 [모닝픽 7:30] 국내 증시 브리핑",
         f"📅 {today_str} 기준",
         "",
-        f"🔥 전일 미국 최강 섹터: {top['sector']} ({top['us_ticker']} {top['change_pct']:+.2f}%)",
-        "",
-        "📊 미국 섹터별 등락률 순위:"
+        "🔥 전일 미국 최강 섹터 TOP 2:"
     ]
+    for rank, s in enumerate(top2, 1):
+        lines.append(f"  {rank}위. {s['sector']} ({s['us_ticker']} {s['change_pct']:+.2f}%)")
+
+    lines.append("")
+    lines.append("📊 미국 섹터별 등락률 순위:")
     for r in results:
         lines.append(f"• {r['sector']} ({r['us_ticker']}): {r['change_pct']:+.2f}%")
 
-    lines.append("")
-    lines.append("⭐ 오늘의 관심 추천 종목 TOP 5:")
-    for idx, stock in enumerate(top["kr_stocks"][:5], 1):
-        lines.append(f"  {idx}. {stock}")
+    for rank, s in enumerate(top2, 1):
+        lines.append("")
+        lines.append(f"⭐ [{rank}위] {s['sector']} 추천 종목 TOP 5:")
+        for idx, stock in enumerate(s["kr_stocks"][:5], 1):
+            lines.append(f"  {idx}. {stock}")
 
     msg = "\n".join(lines)
     print(msg)
