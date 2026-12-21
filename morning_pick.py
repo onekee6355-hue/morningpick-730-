@@ -30,7 +30,52 @@ SECTOR_MAP = {
     }
 }
 
+def get_macro_summary():
+    """나스닥 선물, 원/달러 환율, VIX(공포지수) 조회"""
+    macro_tickers = {
+        "나스닥 선물": "NQ=F",
+        "원/달러 환율": "KRW=X",
+        "VIX(공포지수)": "^VIX",
+    }
+    macro_data = []
+    macro_lines = []
+
+    for name, ticker in macro_tickers.items():
+        try:
+            hist = yf.Ticker(ticker).history(period="5d")
+            if len(hist) >= 2:
+                prev_c = float(hist["Close"].iloc[-2])
+                last_c = float(hist["Close"].iloc[-1])
+                pct = ((last_c - prev_c) / prev_c) * 100
+
+                if name == "원/달러 환율":
+                    val_str = f"{last_c:,.1f}원"
+                elif name == "VIX(공포지수)":
+                    val_str = f"{last_c:.2f}"
+                else:
+                    val_str = f"{last_c:,.1f}"
+
+                macro_data.append({
+                    "name": name,
+                    "ticker": ticker,
+                    "value": round(last_c, 2),
+                    "change_pct": round(pct, 2)
+                })
+                macro_lines.append(f"• {name}: {val_str} ({pct:+.2f}%)")
+        except Exception:
+            macro_lines.append(f"• {name}: 조회 실패")
+
+    return macro_data, macro_lines
+
 def main():
+    # 한국 시간(KST) 기준 현재 시각
+    kst = datetime.timezone(datetime.timedelta(hours=9))
+    today_str = datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M")
+
+    # 1. 장전 핵심 매크로 지표 조회
+    macro_data, macro_lines = get_macro_summary()
+
+    # 2. 미국 섹터별 등락률 조회
     results = []
     for sector_name, info in SECTOR_MAP.items():
         data = yf.Ticker(info["us_ticker"]).history(period="5d")
@@ -47,13 +92,13 @@ def main():
 
     results.sort(key=lambda x: x["change_pct"], reverse=True)
     top2 = results[:2]
-    today_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    # JSON 저장 (웹앱 연동용: 기존 호환성을 위해 top_sector는 유지하고 top_sectors 추가)
+    # 3. JSON 저장 (웹앱 연동용: 기존 호환성 유지 + macro 추가)
     with open("latest_briefing.json", "w", encoding="utf-8") as f:
         json.dump(
             {
                 "updated_at": today_str,
+                "macro": macro_data,
                 "sectors": results,
                 "top_sector": top2[0],
                 "top_sectors": top2
@@ -63,13 +108,17 @@ def main():
             indent=2
         )
 
-    # 텔레그램 메시지 생성 및 발송
+    # 4. 텔레그램 메시지 생성 및 발송
     lines = [
         f"🌅 [모닝픽 7:30] 국내 증시 브리핑",
-        f"📅 {today_str} 기준",
+        f"📅 {today_str} KST 기준",
         "",
-        "🔥 전일 미국 최강 섹터 TOP 2:"
+        "🌐 장전 핵심 지표:",
     ]
+    lines.extend(macro_lines)
+
+    lines.append("")
+    lines.append("🔥 전일 미국 최강 섹터 TOP 2:")
     for rank, s in enumerate(top2, 1):
         lines.append(f"  {rank}위. {s['sector']} ({s['us_ticker']} {s['change_pct']:+.2f}%)")
 
