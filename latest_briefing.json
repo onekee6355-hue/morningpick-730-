@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-21 03:57",
+  "updated_at": "2026-12-21 22:49",
   "sectors": [
     {
-      "sector": "화장품/소비재",
-      "us_ticker": "XLY",
-      "change_pct": 2.0,
+      "sector": "2차전지/전기차",
+      "us_ticker": "LIT",
+      "change_pct": 1.11,
       "kr_stocks": [
-        "코스맥스",
-        "아모레퍼시픽",
-        "한국콜마",
-        "실리콘투",
-        "에이피알"
+        "LG에너지솔루션",
+        "에코프로비엠",
+        "포스코퓨처엠",
+        "엘앤에프",
+        "삼성SDI"
       ]
     },
     {
       "sector": "전력기기/인프라",
       "us_ticker": "XLI",
-      "change_pct": 1.43,
+      "change_pct": 0.46,
       "kr_stocks": [
         "HD현대일렉트릭",
         "효성중공업",
@@ -28,7 +28,7 @@
     {
       "sector": "제약/바이오",
       "us_ticker": "XLV",
-      "change_pct": 0.13,
+      "change_pct": 0.01,
       "kr_stocks": [
         "삼성바이오로직스",
         "셀트리온",
@@ -38,47 +38,9 @@
       ]
     },
     {
-      "sector": "반도체",
-      "us_ticker": "SOXX",
-      "change_pct": -0.03,
-      "kr_stocks": [
-        "SK하이닉스",
-        "삼성전자",
-        "한미반도체",
-        "리노공업",
-        "이수페타시스"
-      ]
-    },
-    {
-      "sector": "2차전지/전기차",
-      "us_ticker": "LIT",
-      "change_pct": -0.57,
-      "kr_stocks": [
-        "LG에너지솔루션",
-        "에코프로비엠",
-        "포스코퓨처엠",
-        "엘앤에프",
-        "삼성SDI"
-      ]
-    }
-  ],
-  "top_sector": {
-    "sector": "화장품/소비재",
-    "us_ticker": "XLY",
-    "change_pct": 2.0,
-    "kr_stocks": [
-      "코스맥스",
-      "아모레퍼시픽",
-      "한국콜마",
-      "실리콘투",
-      "에이피알"
-    ]
-  },
-  "top_sectors": [
-    {
       "sector": "화장품/소비재",
       "us_ticker": "XLY",
-      "change_pct": 2.0,
+      "change_pct": -0.11,
       "kr_stocks": [
         "코스맥스",
         "아모레퍼시픽",
@@ -88,9 +50,47 @@
       ]
     },
     {
+      "sector": "반도체",
+      "us_ticker": "SOXX",
+      "change_pct": -0.82,
+      "kr_stocks": [
+        "SK하이닉스",
+        "삼성전자",
+        "한미반도체",
+        "리노공업",
+        "이수페타시스"
+      ]
+    }
+  ],
+  "top_sector": {
+    "sector": "2차전지/전기차",
+    "us_ticker": "LIT",
+    "change_pct": 1.11,
+    "kr_stocks": [
+      "LG에너지솔루션",
+      "에코프로비엠",
+      "포스코퓨처엠",
+      "엘앤에프",
+      "삼성SDI"
+    ]
+  },
+  "top_sectors": [
+    {
+      "sector": "2차전지/전기차",
+      "us_ticker": "LIT",
+      "change_pct": 1.11,
+      "kr_stocks": [
+        "LG에너지솔루션",
+        "에코프로비엠",
+        "포스코퓨처엠",
+        "엘앤에프",
+        "삼성SDI"
+      ]
+    },
+    {
       "sector": "전력기기/인프라",
       "us_ticker": "XLI",
-      "change_pct": 1.43,
+      "change_pct": 0.46,
       "kr_stocks": [
         "HD현대일렉트릭",
         "효성중공업",
