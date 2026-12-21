@@ -7,6 +7,35 @@ import yfinance as yf
 TG_TOKEN = os.environ.get("TG_TOKEN", "")
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "")
 
+# 종목명 -> 야후 파이낸스 티커 매핑 (.KS: 코스피, .KQ: 코스닥)
+KR_TICKER_MAP = {
+    "SK하이닉스": "000660.KS",
+    "삼성전자": "005930.KS",
+    "한미반도체": "042700.KS",
+    "리노공업": "058470.KQ",
+    "이수페타시스": "007660.KS",
+    "HD현대일렉트릭": "267260.KS",
+    "효성중공업": "298040.KS",
+    "LS ELECTRIC": "010120.KS",
+    "산일전기": "062040.KS",
+    "제룡전기": "033100.KQ",
+    "삼성바이오로직스": "207940.KS",
+    "셀트리온": "068270.KS",
+    "알테오젠": "196170.KQ",
+    "유한양행": "000100.KS",
+    "리가켐바이오": "141080.KQ",
+    "코스맥스": "192820.KS",
+    "아모레퍼시픽": "090430.KS",
+    "한국콜마": "161890.KS",
+    "실리콘투": "257720.KQ",
+    "에이피알": "278470.KS",
+    "LG에너지솔루션": "373220.KS",
+    "에코프로비엠": "247540.KQ",
+    "포스코퓨처엠": "003670.KS",
+    "엘앤에프": "066970.KS",
+    "삼성SDI": "006400.KS",
+}
+
 SECTOR_MAP = {
     "반도체": {
         "us_ticker": "SOXX",
@@ -67,8 +96,40 @@ def get_macro_summary():
 
     return macro_data, macro_lines
 
+def get_kr_stock_info(stock_name):
+    """국내 종목의 전일 종가 등락률 및 20일 평균 대비 거래량 배수 조회"""
+    ticker = KR_TICKER_MAP.get(stock_name)
+    if not ticker:
+        return None
+    try:
+        hist = yf.Ticker(ticker).history(period="1mo")
+        if len(hist) >= 2:
+            prev_c = float(hist["Close"].iloc[-2])
+            last_c = float(hist["Close"].iloc[-1])
+            pct = ((last_c - prev_c) / prev_c) * 100
+
+            last_vol = float(hist["Volume"].iloc[-1])
+            avg_vol = float(hist["Volume"].iloc[:-1].mean())
+            vol_ratio = (last_vol / avg_vol) if avg_vol > 0 else 0
+
+            # 거래량 강조 표시 (평균 대비 1.2배 이상이면 🔥)
+            vol_tag = f"거래 {vol_ratio:.1f}배"
+            if vol_ratio >= 1.2:
+                vol_tag += "🔥"
+
+            return {
+                "name": stock_name,
+                "ticker": ticker,
+                "close": round(last_c),
+                "change_pct": round(pct, 2),
+                "vol_ratio": round(vol_ratio, 2),
+                "text": f"{stock_name} (전일 {pct:+.2f}% | {vol_tag})"
+            }
+    except Exception:
+        pass
+    return None
+
 def main():
-    # 한국 시간(KST) 기준 현재 시각
     kst = datetime.timezone(datetime.timedelta(hours=9))
     today_str = datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M")
 
@@ -93,7 +154,19 @@ def main():
     results.sort(key=lambda x: x["change_pct"], reverse=True)
     top2 = results[:2]
 
-    # 3. JSON 저장 (웹앱 연동용: 기존 호환성 유지 + macro 추가)
+    # 3. TOP 2 섹터 국내 종목 전일 등락률 및 거래량 조회
+    top2_details = []
+    for s in top2:
+        stock_infos = []
+        for stock in s["kr_stocks"][:5]:
+            info = get_kr_stock_info(stock)
+            if info:
+                stock_infos.append(info)
+            else:
+                stock_infos.append({"name": stock, "text": stock})
+        top2_details.append({**s, "stock_details": stock_infos})
+
+    # 4. JSON 저장 (기존 호환성 유지)
     with open("latest_briefing.json", "w", encoding="utf-8") as f:
         json.dump(
             {
@@ -101,14 +174,14 @@ def main():
                 "macro": macro_data,
                 "sectors": results,
                 "top_sector": top2[0],
-                "top_sectors": top2
+                "top_sectors": top2_details
             },
             f,
             ensure_ascii=False,
             indent=2
         )
 
-    # 4. 텔레그램 메시지 생성 및 발송
+    # 5. 텔레그램 메시지 생성 및 발송
     lines = [
         f"🌅 [모닝픽 7:30] 국내 증시 브리핑",
         f"📅 {today_str} KST 기준",
@@ -119,7 +192,7 @@ def main():
 
     lines.append("")
     lines.append("🔥 전일 미국 최강 섹터 TOP 2:")
-    for rank, s in enumerate(top2, 1):
+    for rank, s in enumerate(top2_details, 1):
         lines.append(f"  {rank}위. {s['sector']} ({s['us_ticker']} {s['change_pct']:+.2f}%)")
 
     lines.append("")
@@ -127,11 +200,11 @@ def main():
     for r in results:
         lines.append(f"• {r['sector']} ({r['us_ticker']}): {r['change_pct']:+.2f}%")
 
-    for rank, s in enumerate(top2, 1):
+    for rank, s in enumerate(top2_details, 1):
         lines.append("")
         lines.append(f"⭐ [{rank}위] {s['sector']} 추천 종목 TOP 5:")
-        for idx, stock in enumerate(s["kr_stocks"][:5], 1):
-            lines.append(f"  {idx}. {stock}")
+        for idx, info in enumerate(s["stock_details"], 1):
+            lines.append(f"  {idx}. {info['text']}")
 
     msg = "\n".join(lines)
     print(msg)
