@@ -1,0 +1,28 @@
+name: MorningPick Review (16:00)
+
+on:
+  schedule:
+    # 평일 한국시간 오후 4시 13분 (UTC 07:13) - 정각 지연 방지
+    - cron: '13 7 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  run-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance requests
+
+      - name: Run Review & send Telegram
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python morning_pick_review.py
