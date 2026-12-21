@@ -3,7 +3,7 @@ name: MorningPick 07:30 Briefing
 on:
   schedule:
     # 평일 한국시간 오전 7시 30분 (UTC 22:30)
-    - cron: '30 22 * * 0-4'
+    - cron: '18 22 * * 0-4'
   workflow_dispatch:
 
 permissions:
