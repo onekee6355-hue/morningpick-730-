@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-22 17:14",
+  "updated_at": "2026-12-22 17:18",
   "macro": [
     {
       "name": "나스닥 선물",
       "ticker": "NQ=F",
-      "value": 27909.75,
+      "value": 27909.25,
       "change_pct": -0.95
     },
     {
       "name": "원/달러 환율",
       "ticker": "KRW=X",
-      "value": 1339.84,
-      "change_pct": -0.19
+      "value": 1340.2,
+      "change_pct": -0.16
     },
     {
       "name": "VIX(공포지수)",
@@ -27,7 +27,7 @@
       "ticker": "298040.KS",
       "close": 2207000,
       "change_pct": -0.76,
-      "vol_ratio": 0.41,
+      "vol_ratio": 0.4,
       "range_pct": 5.06,
       "above_ma5": true,
       "entry_low": 2185000,
@@ -39,29 +39,12 @@
       "text": "효성중공업 (전일 -0.76% | 거래 0.4배)"
     },
     {
-      "name": "셀트리온",
-      "sector": "제약/바이오",
-      "ticker": "068270.KS",
-      "close": 213500,
-      "change_pct": 2.89,
-      "vol_ratio": 0.95,
-      "range_pct": 3.36,
-      "above_ma5": true,
-      "entry_low": 211500,
-      "entry_high": 213500,
-      "target_price": 219000,
-      "stop_price": 207000,
-      "score": 70,
-      "tip": "보수적·눌림대기",
-      "text": "셀트리온 (전일 +2.89% | 거래 0.9배)"
-    },
-    {
       "name": "코스맥스",
       "sector": "화장품/소비재",
       "ticker": "192820.KS",
       "close": 350500,
       "change_pct": 1.74,
-      "vol_ratio": 0.58,
+      "vol_ratio": 0.6,
       "range_pct": 4.23,
       "above_ma5": true,
       "entry_low": 347000,
@@ -78,7 +61,7 @@
       "ticker": "267260.KS",
       "close": 554000,
       "change_pct": -2.98,
-      "vol_ratio": 0.73,
+      "vol_ratio": 0.78,
       "range_pct": 6.36,
       "above_ma5": true,
       "entry_low": 548000,
@@ -87,7 +70,7 @@
       "stop_price": 537000,
       "score": 60,
       "tip": "보수적·눌림대기",
-      "text": "HD현대일렉트릭 (전일 -2.98% | 거래 0.7배)"
+      "text": "HD현대일렉트릭 (전일 -2.98% | 거래 0.8배)"
     },
     {
       "name": "LS ELECTRIC",
@@ -105,6 +88,23 @@
       "score": 60,
       "tip": "보수적·눌림대기",
       "text": "LS ELECTRIC (전일 -1.72% | 거래 0.5배)"
+    },
+    {
+      "name": "삼성바이오로직스",
+      "sector": "제약/바이오",
+      "ticker": "207940.KS",
+      "close": 1405000,
+      "change_pct": 2.93,
+      "vol_ratio": 0.88,
+      "range_pct": 3.5,
+      "above_ma5": true,
+      "entry_low": 1390000,
+      "entry_high": 1405000,
+      "target_price": 1439000,
+      "stop_price": 1363000,
+      "score": 55,
+      "tip": "보수적·눌림대기",
+      "text": "삼성바이오로직스 (전일 +2.93% | 거래 0.9배)"
     }
   ],
   "sectors": [
@@ -234,7 +234,7 @@
           "ticker": "003670.KS",
           "close": 173800,
           "change_pct": -1.14,
-          "vol_ratio": 0.89,
+          "vol_ratio": 0.9,
           "range_pct": 2.96,
           "above_ma5": false,
           "entry_low": 171200,
@@ -251,7 +251,7 @@
           "ticker": "066970.KS",
           "close": 69800,
           "change_pct": -4.51,
-          "vol_ratio": 0.52,
+          "vol_ratio": 0.53,
           "range_pct": 4.53,
           "above_ma5": false,
           "entry_low": 68800,
@@ -299,7 +299,7 @@
           "ticker": "267260.KS",
           "close": 554000,
           "change_pct": -2.98,
-          "vol_ratio": 0.73,
+          "vol_ratio": 0.78,
           "range_pct": 6.36,
           "above_ma5": true,
           "entry_low": 548000,
@@ -308,7 +308,7 @@
           "stop_price": 537000,
           "score": 60,
           "tip": "보수적·눌림대기",
-          "text": "HD현대일렉트릭 (전일 -2.98% | 거래 0.7배)"
+          "text": "HD현대일렉트릭 (전일 -2.98% | 거래 0.8배)"
         },
         {
           "name": "효성중공업",
@@ -316,7 +316,7 @@
           "ticker": "298040.KS",
           "close": 2207000,
           "change_pct": -0.76,
-          "vol_ratio": 0.41,
+          "vol_ratio": 0.4,
           "range_pct": 5.06,
           "above_ma5": true,
           "entry_low": 2185000,
@@ -367,7 +367,7 @@
           "ticker": "033100.KQ",
           "close": 38150,
           "change_pct": -1.93,
-          "vol_ratio": 0.26,
+          "vol_ratio": 0.27,
           "range_pct": 2.19,
           "above_ma5": false,
           "entry_low": 37600,
