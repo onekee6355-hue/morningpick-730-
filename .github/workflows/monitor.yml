@@ -1,0 +1,41 @@
+name: MorningPick Stop-Loss Monitor
+
+on:
+  schedule:
+    # 평일 한국시간 오전 9시~오후 3시 30분 (UTC 00:00~06:30) 동안 15분마다 체크
+    - cron: '*/15 0-6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance requests
+
+      - name: Check Stop-Loss & Target Price
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python monitor_stops.py
+
+      - name: Save alert log
+        run: |
+          if [ -f alert_log.json ]; then
+            git config --local user.email "github-actions[bot]@users.noreply.github.com"
+            git config --local user.name "github-actions[bot]"
+            git add alert_log.json
+            git diff --staged --quiet || git commit -m "chore: update alert_log.json"
+            git push
+          fi
