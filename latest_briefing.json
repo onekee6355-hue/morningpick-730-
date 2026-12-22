@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-22 13:30",
+  "updated_at": "2026-12-22 13:38",
   "macro": [
     {
       "name": "나스닥 선물",
       "ticker": "NQ=F",
-      "value": 28039.5,
-      "change_pct": 2.44
+      "value": 28056.25,
+      "change_pct": 2.5
     },
     {
       "name": "원/달러 환율",
       "ticker": "KRW=X",
-      "value": 1339.58,
-      "change_pct": -0.21
+      "value": 1339.18,
+      "change_pct": -0.24
     },
     {
       "name": "VIX(공포지수)",
@@ -22,52 +22,17 @@
   ],
   "daytrade_picks": [
     {
-      "name": "삼성SDI",
-      "sector": "2차전지/전기차",
-      "ticker": "006400.KS",
-      "close": 437000,
-      "change_pct": -7.02,
-      "vol_ratio": 0.93,
-      "range_pct": 6.94,
-      "score": 60,
-      "tip": "보수적·눌림대기",
-      "text": "삼성SDI (전일 -7.02% | 거래 0.9배)"
-    },
-    {
-      "name": "LG에너지솔루션",
-      "sector": "2차전지/전기차",
-      "ticker": "373220.KS",
-      "close": 350000,
-      "change_pct": -0.57,
-      "vol_ratio": 0.11,
-      "range_pct": 3.84,
-      "score": 55,
-      "tip": "보수적·눌림대기",
-      "text": "LG에너지솔루션 (전일 -0.57% | 거래 0.1배)"
-    },
-    {
       "name": "코스맥스",
       "sector": "화장품/소비재",
       "ticker": "192820.KS",
       "close": 350500,
       "change_pct": 1.74,
-      "vol_ratio": 0.36,
-      "range_pct": 4.08,
-      "score": 50,
+      "vol_ratio": 0.39,
+      "range_pct": 4.23,
+      "above_ma5": true,
+      "score": 65,
       "tip": "보수적·눌림대기",
-      "text": "코스맥스 (전일 +1.74% | 거래 0.4배)"
-    },
-    {
-      "name": "리가켐바이오",
-      "sector": "제약/바이오",
-      "ticker": "141080.KQ",
-      "close": 66800,
-      "change_pct": -0.89,
-      "vol_ratio": 0.33,
-      "range_pct": 4.66,
-      "score": 50,
-      "tip": "보수적·눌림대기",
-      "text": "리가켐바이오 (전일 -0.89% | 거래 0.3배)"
+      "text": "코스맥스 (전일 +1.74% | 거래 0.4배 | 5일선위✅)"
     },
     {
       "name": "HD현대일렉트릭",
@@ -75,11 +40,51 @@
       "ticker": "267260.KS",
       "close": 551000,
       "change_pct": -3.5,
-      "vol_ratio": 0.45,
+      "vol_ratio": 0.46,
       "range_pct": 6.36,
-      "score": 45,
+      "above_ma5": true,
+      "score": 60,
       "tip": "보수적·눌림대기",
-      "text": "HD현대일렉트릭 (전일 -3.50% | 거래 0.5배)"
+      "text": "HD현대일렉트릭 (전일 -3.50% | 거래 0.5배 | 5일선위✅)"
+    },
+    {
+      "name": "효성중공업",
+      "sector": "전력기기/인프라",
+      "ticker": "298040.KS",
+      "close": 2195000,
+      "change_pct": -1.3,
+      "vol_ratio": 0.29,
+      "range_pct": 5.06,
+      "above_ma5": true,
+      "score": 60,
+      "tip": "보수적·눌림대기",
+      "text": "효성중공업 (전일 -1.30% | 거래 0.3배 | 5일선위✅)"
+    },
+    {
+      "name": "LS ELECTRIC",
+      "sector": "전력기기/인프라",
+      "ticker": "010120.KS",
+      "close": 153800,
+      "change_pct": -1.85,
+      "vol_ratio": 0.27,
+      "range_pct": 4.24,
+      "above_ma5": true,
+      "score": 60,
+      "tip": "보수적·눌림대기",
+      "text": "LS ELECTRIC (전일 -1.85% | 거래 0.3배 | 5일선위✅)"
+    },
+    {
+      "name": "삼성바이오로직스",
+      "sector": "제약/바이오",
+      "ticker": "207940.KS",
+      "close": 1397000,
+      "change_pct": 2.34,
+      "vol_ratio": 0.58,
+      "range_pct": 3.5,
+      "above_ma5": true,
+      "score": 55,
+      "tip": "보수적·눌림대기",
+      "text": "삼성바이오로직스 (전일 +2.34% | 거래 0.6배 | 5일선위✅)"
     }
   ],
   "sectors": [
@@ -173,61 +178,66 @@
           "name": "LG에너지솔루션",
           "sector": "2차전지/전기차",
           "ticker": "373220.KS",
-          "close": 350000,
-          "change_pct": -0.57,
+          "close": 348500,
+          "change_pct": -0.99,
           "vol_ratio": 0.11,
           "range_pct": 3.84,
-          "score": 55,
-          "tip": "보수적·눌림대기",
-          "text": "LG에너지솔루션 (전일 -0.57% | 거래 0.1배)"
+          "above_ma5": false,
+          "score": 30,
+          "tip": "하락추세·관망",
+          "text": "LG에너지솔루션 (전일 -0.99% | 거래 0.1배 | 5일선아래⚠️)"
         },
         {
           "name": "에코프로비엠",
           "sector": "2차전지/전기차",
           "ticker": "247540.KQ",
-          "close": 96800,
-          "change_pct": -3.2,
+          "close": 96700,
+          "change_pct": -3.3,
           "vol_ratio": 0.35,
           "range_pct": 5.32,
-          "score": 45,
-          "tip": "보수적·눌림대기",
-          "text": "에코프로비엠 (전일 -3.20% | 거래 0.4배)"
+          "above_ma5": false,
+          "score": 20,
+          "tip": "하락추세·관망",
+          "text": "에코프로비엠 (전일 -3.30% | 거래 0.4배 | 5일선아래⚠️)"
         },
         {
           "name": "포스코퓨처엠",
           "sector": "2차전지/전기차",
           "ticker": "003670.KS",
-          "close": 173100,
-          "change_pct": -1.54,
-          "vol_ratio": 0.64,
+          "close": 173000,
+          "change_pct": -1.59,
+          "vol_ratio": 0.65,
           "range_pct": 2.96,
-          "score": 35,
-          "tip": "보수적·눌림대기",
-          "text": "포스코퓨처엠 (전일 -1.54% | 거래 0.6배)"
+          "above_ma5": false,
+          "score": 10,
+          "tip": "하락추세·관망",
+          "text": "포스코퓨처엠 (전일 -1.59% | 거래 0.6배 | 5일선아래⚠️)"
         },
         {
           "name": "엘앤에프",
           "sector": "2차전지/전기차",
           "ticker": "066970.KS",
-          "close": 70100,
-          "change_pct": -4.1,
-          "vol_ratio": 0.34,
+          "close": 70000,
+          "change_pct": -4.24,
+          "vol_ratio": 0.35,
           "range_pct": 4.53,
-          "score": 45,
-          "tip": "보수적·눌림대기",
-          "text": "엘앤에프 (전일 -4.10% | 거래 0.3배)"
+          "above_ma5": false,
+          "score": 20,
+          "tip": "하락추세·관망",
+          "text": "엘앤에프 (전일 -4.24% | 거래 0.3배 | 5일선아래⚠️)"
         },
         {
           "name": "삼성SDI",
           "sector": "2차전지/전기차",
           "ticker": "006400.KS",
-          "close": 437000,
-          "change_pct": -7.02,
-          "vol_ratio": 0.93,
+          "close": 437500,
+          "change_pct": -6.91,
+          "vol_ratio": 0.94,
           "range_pct": 6.94,
-          "score": 60,
-          "tip": "보수적·눌림대기",
-          "text": "삼성SDI (전일 -7.02% | 거래 0.9배)"
+          "above_ma5": false,
+          "score": 35,
+          "tip": "하락추세·관망",
+          "text": "삼성SDI (전일 -6.91% | 거래 0.9배 | 5일선아래⚠️)"
         }
       ]
     },
@@ -249,59 +259,64 @@
           "ticker": "267260.KS",
           "close": 551000,
           "change_pct": -3.5,
-          "vol_ratio": 0.45,
+          "vol_ratio": 0.46,
           "range_pct": 6.36,
-          "score": 45,
+          "above_ma5": true,
+          "score": 60,
           "tip": "보수적·눌림대기",
-          "text": "HD현대일렉트릭 (전일 -3.50% | 거래 0.5배)"
+          "text": "HD현대일렉트릭 (전일 -3.50% | 거래 0.5배 | 5일선위✅)"
         },
         {
           "name": "효성중공업",
           "sector": "전력기기/인프라",
           "ticker": "298040.KS",
-          "close": 2199000,
-          "change_pct": -1.12,
+          "close": 2195000,
+          "change_pct": -1.3,
           "vol_ratio": 0.29,
           "range_pct": 5.06,
-          "score": 45,
+          "above_ma5": true,
+          "score": 60,
           "tip": "보수적·눌림대기",
-          "text": "효성중공업 (전일 -1.12% | 거래 0.3배)"
+          "text": "효성중공업 (전일 -1.30% | 거래 0.3배 | 5일선위✅)"
         },
         {
           "name": "LS ELECTRIC",
           "sector": "전력기기/인프라",
           "ticker": "010120.KS",
-          "close": 154500,
-          "change_pct": -1.4,
-          "vol_ratio": 0.26,
+          "close": 153800,
+          "change_pct": -1.85,
+          "vol_ratio": 0.27,
           "range_pct": 4.24,
-          "score": 45,
+          "above_ma5": true,
+          "score": 60,
           "tip": "보수적·눌림대기",
-          "text": "LS ELECTRIC (전일 -1.40% | 거래 0.3배)"
+          "text": "LS ELECTRIC (전일 -1.85% | 거래 0.3배 | 5일선위✅)"
         },
         {
           "name": "산일전기",
           "sector": "전력기기/인프라",
           "ticker": "062040.KS",
-          "close": 137800,
-          "change_pct": -3.3,
-          "vol_ratio": 0.25,
+          "close": 137600,
+          "change_pct": -3.44,
+          "vol_ratio": 0.26,
           "range_pct": 4.04,
-          "score": 45,
-          "tip": "보수적·눌림대기",
-          "text": "산일전기 (전일 -3.30% | 거래 0.3배)"
+          "above_ma5": false,
+          "score": 20,
+          "tip": "하락추세·관망",
+          "text": "산일전기 (전일 -3.44% | 거래 0.3배 | 5일선아래⚠️)"
         },
         {
           "name": "제룡전기",
           "sector": "전력기기/인프라",
           "ticker": "033100.KQ",
-          "close": 38400,
-          "change_pct": -1.29,
+          "close": 38350,
+          "change_pct": -1.41,
           "vol_ratio": 0.17,
           "range_pct": 1.8,
-          "score": 25,
-          "tip": "보수적·눌림대기",
-          "text": "제룡전기 (전일 -1.29% | 거래 0.2배)"
+          "above_ma5": false,
+          "score": 0,
+          "tip": "하락추세·관망",
+          "text": "제룡전기 (전일 -1.41% | 거래 0.2배 | 5일선아래⚠️)"
         }
       ]
     }
