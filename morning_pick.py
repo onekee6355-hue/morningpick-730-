@@ -90,6 +90,7 @@ SECTOR_MAP = {
 
 
 def round_kr_tick(price):
+  """한국 주식 시장 호가 단위에 맞춰 반올림"""
   price = float(price)
   if price < 2000:
     tick = 1
@@ -147,14 +148,17 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
       last_c = float(hist["Close"].iloc[-1])
       pct = ((last_c - prev_c) / prev_c) * 100
 
+      # 5일 이동평균선 추세 필터
       ma5 = float(hist["Close"].iloc[-5:].mean())
       is_above_ma5 = last_c >= ma5
 
+      # 거래량 배수 & 변동폭
       last_vol = float(hist["Volume"].iloc[-1])
       avg_vol = float(hist["Volume"].iloc[:-1].mean())
       vol_ratio = (last_vol / avg_vol) if avg_vol > 0 else 0
       range_pct = ((last_h - last_l) / last_o * 100) if last_o > 0 else 0
 
+      # 매수가 / 목표가 / 손절가 계산
       pullback_price = last_c * 0.99
       if is_above_ma5:
         entry_low = round_kr_tick(min(pullback_price, max(ma5, last_c * 0.98)))
@@ -167,8 +171,10 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
       target_price = round_kr_tick(mid_entry * 1.03)
       stop_price = round_kr_tick(mid_entry * 0.975)
 
+      # 당일매매 점수 계산
       score = 0
       score += 15 if is_above_ma5 else -25
+
       if vol_ratio >= 2.0:
         score += 50
       elif vol_ratio >= 1.5:
@@ -232,8 +238,10 @@ def main():
   kst = datetime.timezone(datetime.timedelta(hours=9))
   today_str = datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M")
 
+  # 1. 장전 매크로 지표
   macro_data = get_macro_summary()
 
+  # 2. 미국 섹터 등락률
   results = []
   for sector_name, info in SECTOR_MAP.items():
     data = yf.Ticker(info["us_ticker"]).history(period="5d")
@@ -252,6 +260,7 @@ def main():
   top2 = results[:2]
   top2_names = {s["sector"] for s in top2}
 
+  # 3. 전체 25개 종목 분석 & TOP 5 선정
   all_stock_infos = []
   sector_stock_map = {}
 
@@ -281,6 +290,7 @@ def main():
       for s in top2
   ]
 
+  # 4. JSON 저장 (웹앱 연동용)
   with open("latest_briefing.json", "w", encoding="utf-8") as f:
     json.dump(
         {
@@ -296,6 +306,7 @@ def main():
         indent=2,
     )
 
+  # 5. 텔레그램 메시지 발송
   macro_summary_parts = []
   for m in macro_data:
     short_name = (
