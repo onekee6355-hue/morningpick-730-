@@ -297,58 +297,52 @@ def main():
             indent=2
         )
 
-    # 5. 텔레그램 메시지 생성 및 발송
-    lines = [
-        f"🌅 [모닝픽 7:30] 국내 증시 & 단타 픽",
-        f"📅 {today_str} KST 기준",
-        "",
-        "🌐 장전 핵심 지표:",
-    ]
-    lines.extend(macro_lines)
+        # 5. 텔레그램 메시지 생성 및 발송 (깔끔한 카드형 레이아웃)
+    macro_summary_parts = []
+    for m in macro_data:
+        short_name = m["name"].replace("나스닥 선물", "나스닥").replace("원/달러 환율", "환율").replace("VIX(공포지수)", "VIX")
+        if "환율" in m["name"]:
+            macro_summary_parts.append(f"{short_name} {m['value']:,.1f}원")
+        elif "VIX" in m["name"]:
+            macro_summary_parts.append(f"{short_name} {m['value']:.1f}")
+        else:
+            macro_summary_parts.append(f"{short_name} {m['change_pct']:+.2f}%")
+    macro_one_line = " | ".join(macro_summary_parts) if macro_summary_parts else "조회 실패"
 
-    lines.append("")
-    lines.append("⚡ 오늘의 당일매매 추천 TOP 5:")
-    lines.append("(5일선 추세·거래량·변동성 기준)")
+    lines = [
+        f"🌅 <b>모닝픽 7:30</b>  |  {today_str} KST",
+        "────────────────────",
+        f"🌐 {macro_one_line}",
+        "",
+        "⚡ <b>오늘의 단타 TOP 5</b>",
+        "────────────────────",
+    ]
+
     for idx, p in enumerate(daytrade_picks, 1):
         ma_icon = "✅" if p.get("above_ma5") else "⚠️"
-        lines.append(
-            f"  {idx}. {p['name']} [{p['sector']}] {ma_icon}"
-        )
-        lines.append(
-            f"     • 매수가: {p['entry_low']:,} ~ {p['entry_high']:,}원"
-        )
-        lines.append(
-            f"     • 목표가: {p['target_price']:,}원 (+3%) | 손절가: {p['stop_price']:,}원 (-2.5%)"
-        )
-        lines.append(
-            f"     • 전일 {p['change_pct']:+.2f}% | 거래 {p['vol_ratio']:.1f}배 → {p['tip']}"
-        )
-
-    lines.append("")
-    lines.append("🔥 전일 미국 최강 섹터 TOP 2:")
-    for rank, s in enumerate(top2_details, 1):
-        lines.append(f"  {rank}위. {s['sector']} ({s['us_ticker']} {s['change_pct']:+.2f}%)")
-
-    lines.append("")
-    lines.append("📊 미국 섹터별 등락률 순위:")
-    for r in results:
-        lines.append(f"• {r['sector']} ({r['us_ticker']}): {r['change_pct']:+.2f}%")
-
-    for rank, s in enumerate(top2_details, 1):
+        lines.append(f"<b>{idx}. {p['name']}</b> ({p['sector']}) {ma_icon}")
+        lines.append(f"• 매수  <b>{p['entry_low']:,} ~ {p['entry_high']:,}원</b>")
+        lines.append(f"• 목표  {p['target_price']:,}원 (+3.0%)")
+        lines.append(f"• 손절  {p['stop_price']:,}원 (-2.5%)")
+        lines.append(f"• 전일 {p['change_pct']:+.2f}% | 거래 {p['vol_ratio']:.1f}배 | {p['tip']}")
         lines.append("")
-        lines.append(f"⭐ [{rank}위] {s['sector']} 관련주:")
-        for idx, info in enumerate(s["stock_details"], 1):
-            lines.append(f"  {idx}. {info['text']}")
+
+    lines.append("────────────────────")
+    lines.append("🔥 <b>미국 최강 섹터 TOP 2</b>")
+    for rank, s in enumerate(top2_details, 1):
+        lines.append(f"{rank}위 {s['sector']} ({s['us_ticker']} {s['change_pct']:+.2f}%)")
 
     msg = "\n".join(lines)
     print(msg)
 
     if TG_TOKEN and TG_CHAT_ID:
         url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
-        resp = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": msg}, timeout=15)
+        resp = requests.post(
+            url,
+            json={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "HTML"},
+            timeout=15
+        )
         print("Telegram status:", resp.status_code, resp.text)
     else:
         print("TG_TOKEN or TG_CHAT_ID not set.")
 
-if __name__ == "__main__":
-    main()
