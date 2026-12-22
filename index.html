@@ -4,412 +4,465 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>모닝픽 7:30</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1120" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-border: #334155;
+      --bg: #0b1120;
+      --card: #131c2e;
+      --card-inner: #0f172a;
+      --border: #24324a;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --up: #ef4444;
-      --up-bg: rgba(239, 68, 68, 0.14);
-      --down: #3b82f6;
-      --down-bg: rgba(59, 130, 246, 0.14);
-      --accent: #f59e0b;
-      --accent-bg: rgba(245, 158, 11, 0.14);
-      --good: #10b981;
-      --good-bg: rgba(16, 185, 129, 0.15);
+      --neon: #10b981;
+      --neon-dark: #059669;
+      --up: #f43f5e;
+      --up-bg: rgba(244, 63, 94, 0.14);
+      --down: #38bdf8;
+      --down-bg: rgba(56, 189, 248, 0.14);
+      --gold: #f59e0b;
+      --gold-bg: rgba(245, 158, 11, 0.15);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 16px 14px 40px;
-      max-width: 520px;
+      max-width: 480px;
       margin: 0 auto;
+      padding: 16px 14px 92px;
     }
 
+    /* 상단 헤더 */
     .header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .brand-badge {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 4px 8px;
-      border-radius: 8px;
-    }
-    .title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
-    .updated { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-    .refresh-btn {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .section-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin: 18px 0 8px;
-      display: flex;
       align-items: center;
-      gap: 6px;
+      margin-bottom: 14px;
     }
-
-    /* 매크로 지표 */
-    .macro-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .macro-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-circle {
+      width: 38px; height: 38px;
       border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #052e16; font-weight: 900;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
     }
-    .macro-name { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .macro-val { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
-    .macro-pct {
-      font-size: 11px; font-weight: 700; display: inline-block;
-      padding: 1px 5px; border-radius: 5px;
+    .title-row { display: flex; align-items: center; gap: 7px; }
+    .app-title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .live-badge {
+      font-size: 10px; font-weight: 800;
+      color: #6ee7b7; background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 2px 6px; border-radius: 99px;
+      letter-spacing: 0.4px;
     }
+    .updated-text {
+      font-size: 11.5px; color: var(--muted); margin-top: 2px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--neon);
+      display: inline-block;
+    }
+    .sync-btn {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #022c22; border: none;
+      font-size: 12.5px; font-weight: 800;
+      padding: 8px 13px; border-radius: 99px;
+      cursor: pointer; display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+    }
+    .sync-btn:active { transform: scale(0.96); }
 
-    .up { color: var(--up); }
-    .up-pill { color: #fca5a5; background: var(--up-bg); }
-    .down { color: var(--down); }
-    .down-pill { color: #93c5fd; background: var(--down-bg); }
-    .flat { color: var(--muted); }
-
-    /* 단타 TOP 5 카드 */
-    .pick-card {
+    /* 매크로 알약 바 */
+    .macro-pills {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding-bottom: 4px; margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .macro-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
       background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
     }
-    .pick-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .pill-label { color: var(--muted); font-weight: 600; }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+
+    /* 최강 섹터 히어로 카드 */
+    .hero-card {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.16), rgba(19, 28, 46, 0.96) 65%);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
       margin-bottom: 8px;
     }
-    .pick-left { display: flex; align-items: center; gap: 7px; }
-    .pick-rank {
-      background: var(--accent-bg);
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; color: #fda4af;
+      background: rgba(244, 63, 94, 0.18);
+      padding: 3px 9px; border-radius: 99px; margin-bottom: 6px;
     }
-    .pick-name { font-size: 15px; font-weight: 800; }
-    .pick-sector { font-size: 11.5px; color: var(--muted); }
-    .ma-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
+    .hero-sector { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+    .hero-pct { font-size: 24px; font-weight: 900; color: var(--up); text-align: right; }
+    .hero-sub { font-size: 11px; color: var(--muted); text-align: right; }
+    .hero-desc {
+      font-size: 12.5px; color: #cbd5e1; margin-top: 6px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .ma-good { color: #6ee7b7; background: var(--good-bg); }
-    .ma-warn { color: #fde68a; background: var(--accent-bg); }
-
-    .price-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(51, 65, 85, 0.5);
-      border-radius: 10px;
-      padding: 8px;
-      margin-bottom: 7px;
-    }
-    .price-box { text-align: center; }
-    .price-label { font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
-    .price-val { font-size: 12.5px; font-weight: 700; }
-
-    .pick-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: #cbd5e1;
-    }
-
-    /* 섹터 카드 */
-    .sector-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .sector-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
-    }
-    .sector-rank {
-      display: inline-block; font-size: 11px; font-weight: 800;
-      color: var(--accent); background: var(--accent-bg);
-      padding: 2px 7px; border-radius: 6px; margin-right: 6px;
-    }
-    .sector-name { font-size: 15px; font-weight: 800; }
-    .sector-ticker { font-size: 12px; color: var(--muted); margin-left: 4px; }
-    .sector-pct { font-size: 14px; font-weight: 800; }
-
-    .stock-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .stock-item {
+    .hero-footer {
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(51, 65, 85, 0.5);
-      border-radius: 10px; padding: 8px 10px;
+      margin-top: 10px; font-size: 12px; color: var(--muted);
     }
-    .stock-left { display: flex; align-items: center; gap: 8px; }
-    .stock-idx { font-size: 12px; font-weight: 800; color: var(--muted); width: 14px; }
-    .stock-name { font-size: 13.5px; font-weight: 700; }
-    .stock-right { display: flex; align-items: center; gap: 6px; }
-    .vol-badge {
-      font-size: 11px; font-weight: 600; color: #cbd5e1;
-      background: rgba(148, 163, 184, 0.14); padding: 2px 6px; border-radius: 6px;
-    }
-    .vol-hot {
-      color: #fde68a; background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-    .stock-pct { font-size: 12px; font-weight: 700; min-width: 54px; text-align: right; }
+    .hero-link { color: #e2e8f0; font-weight: 700; cursor: pointer; }
 
+    /* 섹션 타이틀 */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 18px 0 10px;
+    }
+    .sec-title { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .sec-sub { font-size: 11.5px; color: var(--muted); margin-top: -6px; margin-bottom: 10px; }
+
+    /* 단타 TOP 5 종목 카드 */
+    .stock-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 11px;
+    }
+    .stock-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .stock-left { display: flex; align-items: center; gap: 10px; }
+    .rank-box {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #451a03; font-size: 13.5px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stock-name-row { display: flex; align-items: baseline; gap: 6px; }
+    .stock-name { font-size: 15.5px; font-weight: 800; }
+    .stock-code { font-size: 11px; color: var(--muted); }
+    .stock-badges { display: flex; gap: 5px; margin-top: 3px; }
+    .mini-badge {
+      font-size: 10.5px; font-weight: 700;
+      padding: 1px 6px; border-radius: 5px;
+      background: rgba(148, 163, 184, 0.14); color: #cbd5e1;
+    }
+    .mini-up { background: var(--up-bg); color: #fda4af; }
+    .mini-down { background: var(--down-bg); color: #7dd3fc; }
+    .mini-good { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .score-box { text-align: right; }
+    .score-label { font-size: 10px; color: var(--muted); }
+    .score-val { font-size: 18px; font-weight: 900; color: var(--neon); line-height: 1.1; }
+
+    /* 매수/목표/손절 3칸 박스 */
+    .price-row {
+      display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 6px;
+      background: var(--card-inner);
+      border: 1px solid rgba(36, 50, 74, 0.8);
+      border-radius: 11px; padding: 8px 6px;
+      margin-bottom: 8px;
+    }
+    .p-item { text-align: center; }
+    .p-label { font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+    .p-val { font-size: 12.5px; font-weight: 800; }
+
+    .stock-tip {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: #94a3b8;
+    }
+    .tip-pill {
+      color: #fde68a; font-weight: 700;
+      background: var(--gold-bg); padding: 2px 7px; border-radius: 6px;
+    }
+
+    /* 섹터 비교 바 */
     .rank-card {
-      background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 14px; padding: 12px 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
     }
-    .rank-row {
+    .rank-item {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      padding: 9px 0; border-bottom: 1px solid rgba(36, 50, 74, 0.6);
     }
-    .rank-row:last-child { border-bottom: none; }
-    .rank-name { font-size: 13px; font-weight: 600; width: 135px; }
-    .rank-bar-wrap {
-      flex: 1; height: 7px; background: rgba(15, 23, 42, 0.7);
+    .rank-item:last-child { border-bottom: none; }
+    .rank-name { width: 130px; font-size: 13px; font-weight: 700; }
+    .bar-bg {
+      flex: 1; height: 8px; background: var(--card-inner);
       border-radius: 99px; margin: 0 10px; overflow: hidden;
     }
-    .rank-bar { height: 100%; border-radius: 99px; }
-    .rank-val { font-size: 12.5px; font-weight: 700; width: 56px; text-align: right; }
+    .bar-fill { height: 100%; border-radius: 99px; }
+    .rank-pct { width: 58px; text-align: right; font-size: 12.5px; font-weight: 800; }
 
-    .empty-msg {
-      text-align: center; color: var(--muted); font-size: 13px;
-      padding: 32px 16px; background: var(--card);
-      border-radius: 14px; border: 1px solid var(--card-border);
+    /* 탭 화면 전환 */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* 하단 고정 네비게이션 */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 50;
     }
-    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 24px; }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 18px; }
+    .nav-btn.active { color: var(--neon); }
+
+    .empty {
+      text-align: center; padding: 36px 16px; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; font-size: 13px;
+    }
   </style>
 </head>
 <body>
+
+  <!-- 상단 헤더 -->
   <header class="header">
-    <div>
-      <div class="brand">
-        <span class="brand-badge">7:30</span>
-        <h1 class="title">모닝픽 브리핑</h1>
+    <div class="brand">
+      <div class="logo-circle">⚡</div>
+      <div>
+        <div class="title-row">
+          <h1 class="app-title">모닝픽 7:30</h1>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="updated-text">
+          <span class="dot"></span>
+          <span id="updated-at">불러오는 중...</span>
+        </div>
       </div>
-      <div class="updated" id="updated-at">데이터 불러오는 중...</div>
     </div>
-    <button class="refresh-btn" onclick="loadData()">새로고침</button>
+    <button class="sync-btn" onclick="loadData()">↻ 새로고침</button>
   </header>
 
-  <div id="app">
-    <div class="empty-msg">최신 증시 데이터를 불러오고 있습니다...</div>
-  </div>
+  <!-- 매크로 알약 지표 -->
+  <div class="macro-pills" id="macro-pills"></div>
 
-  <div class="footer">
-    투자 판단의 책임은 본인에게 있으며, 본 자료는 참고용입니다.
-  </div>
+  <!-- 탭 1: 브리핑 (메인) -->
+  <main id="tab-briefing" class="tab-pane active">
+    <div id="hero-area"></div>
+
+    <div class="sec-head">
+      <div class="sec-title">오늘의 단타 추천 TOP 5 👑</div>
+    </div>
+    <div class="sec-sub">5일선 위 정배열 · 거래량 · 변동성 기준 매수가 자동 산출</div>
+    <div id="picks-area"><div class="empty">데이터를 불러오고 있습니다...</div></div>
+  </main>
+
+  <!-- 탭 2: 섹터 분석 -->
+  <section id="tab-sector" class="tab-pane">
+    <div class="sec-head">
+      <div class="sec-title">📊 미국 섹터별 등락률 비교</div>
+    </div>
+    <div id="sector-rank-area" class="rank-card"></div>
+    <div id="sector-detail-area" style="margin-top:14px;"></div>
+  </section>
+
+  <!-- 탭 3: 매매 기준 가이드 -->
+  <section id="tab-guide" class="tab-pane">
+    <div class="sec-head">
+      <div class="sec-title">🎯 모닝픽 매매 원칙</div>
+    </div>
+    <div class="rank-card" style="font-size:13px; color:#cbd5e1; line-height:1.7;">
+      <p style="margin-bottom:10px;"><b style="color:#6ee7b7;">1. 5일선 추세 확인</b><br/>전일 종가가 5일 이동평균선 위에 있는 종목만 우선 추천하여 하락 추세 종목을 걸러냅니다.</p>
+      <p style="margin-bottom:10px;"><b style="color:#fbbf24;">2. 시초가 확인 후 진입</b><br/>9시 장 시작 직후 추격 매수하지 않고, 9:05~9:10 사이에 권장 매수 구간 지지 여부를 확인합니다.</p>
+      <p><b style="color:#fda4af;">3. 기계적 손절/익절</b><br/>1차 목표가(+3.0%) 분할 익절, 손절가(-2.5%) 이탈 시 미련 없이 정리합니다.</p>
+    </div>
+  </section>
+
+  <!-- 하단 네비게이션 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('briefing', this)">
+      <span class="ico">☀️</span>
+      <span>브리핑</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('sector', this)">
+      <span class="ico">📊</span>
+      <span>섹터 분석</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('guide', this)">
+      <span class="ico">🎯</span>
+      <span>매매 원칙</span>
+    </button>
+  </nav>
 
   <script>
-    function fmtPct(val) {
-      const n = Number(val);
+    function fmtPct(v) {
+      const n = Number(v);
       if (isNaN(n)) return "-";
       return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
     }
-    function pctClass(val) {
-      const n = Number(val);
-      if (n > 0) return "up";
-      if (n < 0) return "down";
-      return "flat";
+    function pctCls(v) {
+      const n = Number(v);
+      return n > 0 ? "up" : (n < 0 ? "down" : "");
     }
-    function pillClass(val) {
-      const n = Number(val);
-      if (n > 0) return "up-pill";
-      if (n < 0) return "down-pill";
-      return "flat";
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      if (btn) btn.classList.add("active");
     }
 
     async function loadData() {
-      const app = document.getElementById("app");
-      const updatedEl = document.getElementById("updated-at");
-
       try {
         const res = await fetch("latest_briefing.json?t=" + Date.now());
-        if (!res.ok) throw new Error("JSON 로드 실패");
+        if (!res.ok) throw new Error("fail");
         const data = await res.json();
 
-        updatedEl.textContent = (data.updated_at || "-") + " KST 기준";
-        let html = "";
+        document.getElementById("updated-at").textContent = (data.updated_at || "-") + " KST 기준";
 
-        // 1. 장전 핵심 지표
-        if (Array.isArray(data.macro) && data.macro.length > 0) {
-          html += `<div class="section-title">🌐 장전 핵심 지표</div><div class="macro-grid">`;
-          data.macro.forEach(m => {
-            const valFmt = m.name.includes("환율")
-              ? Number(m.value).toLocaleString() + "원"
-              : Number(m.value).toLocaleString();
-            html += `
-              <div class="macro-card">
-                <div class="macro-name">${m.name}</div>
-                <div class="macro-val">${valFmt}</div>
-                <span class="macro-pct ${pillClass(m.change_pct)}">${fmtPct(m.change_pct)}</span>
+        // 1. 매크로 알약
+        const macroEl = document.getElementById("macro-pills");
+        macroEl.innerHTML = (data.macro || []).map(m => {
+          const short = m.name.replace("나스닥 선물", "나스닥").replace("원/달러 환율", "원/달러").replace("VIX(공포지수)", "VIX");
+          const val = m.name.includes("환율") ? Number(m.value).toLocaleString() : Number(m.value).toLocaleString();
+          const arrow = m.change_pct >= 0 ? "▲" : "▼";
+          return `
+            <div class="pill">
+              <span class="pill-label">${short}</span>
+              <span>${val}</span>
+              <span class="${pctCls(m.change_pct)}">${arrow} ${Math.abs(m.change_pct).toFixed(2)}%</span>
+            </div>
+          `;
+        }).join("");
+
+        // 2. 최강 섹터 히어로 카드
+        const top1 = (data.top_sectors && data.top_sectors[0]) || data.top_sector;
+        const heroEl = document.getElementById("hero-area");
+        if (top1) {
+          const top2Name = (data.top_sectors && data.top_sectors[1])
+            ? ` · 2위 ${data.top_sectors[1].sector} (${fmtPct(data.top_sectors[1].change_pct)})`
+            : "";
+          heroEl.innerHTML = `
+            <div class="hero-card">
+              <div class="hero-top">
+                <div>
+                  <span class="hero-tag">🔥 전일 미국 최강 섹터</span>
+                  <div class="hero-sector">${top1.sector} (${top1.us_ticker})</div>
+                </div>
+                <div>
+                  <div class="hero-pct">${fmtPct(top1.change_pct)}</div>
+                  <div class="hero-sub">전일 마감</div>
+                </div>
               </div>
-            `;
-          });
-          html += `</div>`;
+              <div class="hero-desc">
+                미국 증시 섹터 중 가장 강한 상승 탄력을 기록했습니다.${top2Name}
+              </div>
+              <div class="hero-footer">
+                <span>활성 섹터 ${(data.sectors || []).length}개 기준</span>
+                <span class="hero-link" onclick="switchTab('sector', document.querySelectorAll('.nav-btn')[1])">섹터 전체 비교 ›</span>
+              </div>
+            </div>
+          `;
         }
 
-        // 2. 오늘의 단타 TOP 5
-        if (Array.isArray(data.daytrade_picks) && data.daytrade_picks.length > 0) {
-          html += `<div class="section-title">⚡ 오늘의 단타 TOP 5 (매수·목표·손절)</div>`;
-          data.daytrade_picks.forEach((p, idx) => {
-            const maBadge = p.above_ma5
-              ? `<span class="ma-badge ma-good">5일선 위</span>`
-              : `<span class="ma-badge ma-warn">5일선 아래</span>`;
-            const entryStr = (p.entry_low && p.entry_high)
+        // 3. 단타 추천 TOP 5
+        const picks = data.daytrade_picks || [];
+        const picksEl = document.getElementById("picks-area");
+        if (picks.length > 0) {
+          picksEl.innerHTML = picks.map((p, idx) => {
+            const code = (p.ticker || "").replace(".KS", "").replace(".KQ", "");
+            const entry = (p.entry_low && p.entry_high)
               ? `${Number(p.entry_low).toLocaleString()}~${Number(p.entry_high).toLocaleString()}`
               : "-";
-            const targetStr = p.target_price ? `${Number(p.target_price).toLocaleString()}원` : "-";
-            const stopStr = p.stop_price ? `${Number(p.stop_price).toLocaleString()}원` : "-";
+            const target = p.target_price ? `${Number(p.target_price).toLocaleString()}원` : "-";
+            const stop = p.stop_price ? `${Number(p.stop_price).toLocaleString()}원` : "-";
+            const maCls = p.above_ma5 ? "mini-good" : "mini-down";
+            const maTxt = p.above_ma5 ? "5일선 위" : "5일선 아래";
+            const chgCls = p.change_pct >= 0 ? "mini-up" : "mini-down";
 
-            html += `
-              <div class="pick-card">
-                <div class="pick-top">
-                  <div class="pick-left">
-                    <span class="pick-rank">${idx + 1}위</span>
-                    <span class="pick-name">${p.name}</span>
-                    <span class="pick-sector">${p.sector || ""}</span>
+            return `
+              <div class="stock-card">
+                <div class="stock-top">
+                  <div class="stock-left">
+                    <div class="rank-box">${idx + 1}</div>
+                    <div>
+                      <div class="stock-name-row">
+                        <span class="stock-name">${p.name}</span>
+                        <span class="stock-code">${code}</span>
+                      </div>
+                      <div class="stock-badges">
+                        <span class="mini-badge">${p.sector}</span>
+                        <span class="mini-badge ${chgCls}">전일 ${fmtPct(p.change_pct)}</span>
+                        <span class="mini-badge ${maCls}">${maTxt}</span>
+                      </div>
+                    </div>
                   </div>
-                  ${maBadge}
-                </div>
-                <div class="price-grid">
-                  <div class="price-box">
-                    <div class="price-label">매수 구간</div>
-                    <div class="price-val">${entryStr}</div>
-                  </div>
-                  <div class="price-box">
-                    <div class="price-label">목표 (+3%)</div>
-                    <div class="price-val up">${targetStr}</div>
-                  </div>
-                  <div class="price-box">
-                    <div class="price-label">손절 (-2.5%)</div>
-                    <div class="price-val down">${stopStr}</div>
+                  <div class="score-box">
+                    <div class="score-label">단타 점수</div>
+                    <div class="score-val">${p.score || "-"}</div>
                   </div>
                 </div>
-                <div class="pick-meta">
-                  <span>전일 <b class="${pctClass(p.change_pct)}">${fmtPct(p.change_pct)}</b> | 거래 ${Number(p.vol_ratio || 0).toFixed(1)}배</span>
-                  <span>${p.tip || ""}</span>
+                <div class="price-row">
+                  <div class="p-item">
+                    <div class="p-label">매수 구간</div>
+                    <div class="p-val">${entry}</div>
+                  </div>
+                  <div class="p-item">
+                    <div class="p-label">목표 (+3%)</div>
+                    <div class="p-val up">${target}</div>
+                  </div>
+                  <div class="p-item">
+                    <div class="p-label">손절 (-2.5%)</div>
+                    <div class="p-val down">${stop}</div>
+                  </div>
+                </div>
+                <div class="stock-tip">
+                  <span>거래량 <b>${Number(p.vol_ratio || 0).toFixed(1)}배</b> · 변동폭 ${Number(p.range_pct || 0).toFixed(1)}%</span>
+                  <span class="tip-pill">${p.tip || "관심"}</span>
                 </div>
               </div>
             `;
-          });
+          }).join("");
+        } else {
+          picksEl.innerHTML = `<div class="empty">아직 단타 TOP 5 데이터가 없습니다.<br/>GitHub Actions에서 실행 후 새로고침 해주세요.</div>`;
         }
 
-        // 3. TOP 2 섹터 및 관련주
-        const topSectors = Array.isArray(data.top_sectors) && data.top_sectors.length > 0
-          ? data.top_sectors
-          : (data.top_sector ? [data.top_sector] : []);
+        // 4. 섹터 분석 탭
+        const sectors = data.sectors || [];
+        const maxAbs = Math.max(...sectors.map(s => Math.abs(Number(s.change_pct) || 0)), 1);
+        document.getElementById("sector-rank-area").innerHTML = sectors.map(r => {
+          const pct = Number(r.change_pct) || 0;
+          const w = Math.min((Math.abs(pct) / maxAbs) * 100, 100);
+          const color = pct >= 0 ? "var(--up)" : "var(--down)";
+          return `
+            <div class="rank-item">
+              <div class="rank-name">${r.sector} <span style="color:#64748b;font-size:11px;">${r.us_ticker}</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${w}%;background:${color};"></div></div>
+              <div class="rank-pct ${pctCls(pct)}">${fmtPct(pct)}</div>
+            </div>
+          `;
+        }).join("");
 
-        if (topSectors.length > 0) {
-          html += `<div class="section-title">🔥 전일 미국 최강 섹터 & 관련주</div>`;
-          topSectors.forEach((sec, sIdx) => {
-            html += `
-              <div class="sector-card">
-                <div class="sector-header">
-                  <div>
-                    <span class="sector-rank">${sIdx + 1}위</span>
-                    <span class="sector-name">${sec.sector}</span>
-                    <span class="sector-ticker">${sec.us_ticker || ""}</span>
-                  </div>
-                  <div class="sector-pct ${pctClass(sec.change_pct)}">${fmtPct(sec.change_pct)}</div>
-                </div>
-                <ul class="stock-list">
-            `;
-            if (Array.isArray(sec.stock_details) && sec.stock_details.length > 0) {
-              sec.stock_details.forEach((st, idx) => {
-                const isHot = Number(st.vol_ratio) >= 1.2;
-                const volText = st.vol_ratio !== undefined
-                  ? `거래 ${Number(st.vol_ratio).toFixed(1)}배${isHot ? "🔥" : ""}`
-                  : "";
-                html += `
-                  <li class="stock-item">
-                    <div class="stock-left">
-                      <span class="stock-idx">${idx + 1}</span>
-                      <span class="stock-name">${st.name}</span>
-                    </div>
-                    <div class="stock-right">
-                      ${volText ? `<span class="vol-badge ${isHot ? "vol-hot" : ""}">${volText}</span>` : ""}
-                      ${st.change_pct !== undefined ? `<span class="stock-pct ${pctClass(st.change_pct)}">${fmtPct(st.change_pct)}</span>` : ""}
-                    </div>
-                  </li>
-                `;
-              });
-            }
-            html += `</ul></div>`;
-          });
-        }
-
-        // 4. 미국 섹터 전체 등락률 순위
-        if (Array.isArray(data.sectors) && data.sectors.length > 0) {
-          const maxAbs = Math.max(...data.sectors.map(s => Math.abs(Number(s.change_pct) || 0)), 1);
-          html += `<div class="section-title">📊 미국 섹터별 등락률 순위</div><div class="rank-card">`;
-          data.sectors.forEach(r => {
-            const pct = Number(r.change_pct) || 0;
-            const width = Math.min((Math.abs(pct) / maxAbs) * 100, 100);
-            const barColor = pct >= 0 ? "var(--up)" : "var(--down)";
-            html += `
-              <div class="rank-row">
-                <div class="rank-name">${r.sector} <span style="color:#64748b;font-size:11px;">(${r.us_ticker})</span></div>
-                <div class="rank-bar-wrap">
-                  <div class="rank-bar" style="width:${width}%; background:${barColor};"></div>
-                </div>
-                <div class="rank-val ${pctClass(pct)}">${fmtPct(pct)}</div>
-              </div>
-            `;
-          });
-          html += `</div>`;
-        }
-
-        app.innerHTML = html || `<div class="empty-msg">표시할 데이터가 없습니다.</div>`;
-      } catch (err) {
-        updatedEl.textContent = "로드 실패";
-        app.innerHTML = `<div class="empty-msg">브리핑 데이터를 불러오지 못했습니다.<br/>GitHub Actions 실행 후 잠시 뒤 새로고침 해주세요.</div>`;
+      } catch (e) {
+        document.getElementById("updated-at").textContent = "연결 실패";
+        document.getElementById("picks-area").innerHTML = `<div class="empty">데이터를 불러오지 못했습니다.<br/>잠시 후 우측 상단 새로고침을 눌러주세요.</div>`;
       }
     }
 
