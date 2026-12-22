@@ -97,13 +97,13 @@ def get_macro_summary():
     return macro_data, macro_lines
 
 def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
-    """국내 종목의 전일 등락률, 거래량 배수, 장중 변동폭, 당일매매 점수 계산"""
+    """국내 종목의 전일 등락률, 거래량 배수, 5일선 추세, 변동폭, 당일매매 점수 계산"""
     ticker = KR_TICKER_MAP.get(stock_name)
     if not ticker:
         return None
     try:
         hist = yf.Ticker(ticker).history(period="1mo")
-        if len(hist) >= 2:
+        if len(hist) >= 5:
             prev_c = float(hist["Close"].iloc[-2])
             last_o = float(hist["Open"].iloc[-1])
             last_h = float(hist["High"].iloc[-1])
@@ -111,16 +111,27 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
             last_c = float(hist["Close"].iloc[-1])
             pct = ((last_c - prev_c) / prev_c) * 100
 
+            # 5일 이동평균선 계산
+            ma5 = float(hist["Close"].iloc[-5:].mean())
+            is_above_ma5 = last_c >= ma5
+            ma5_tag = "5일선위✅" if is_above_ma5 else "5일선아래⚠️"
+
             last_vol = float(hist["Volume"].iloc[-1])
             avg_vol = float(hist["Volume"].iloc[:-1].mean())
             vol_ratio = (last_vol / avg_vol) if avg_vol > 0 else 0
 
-            # 장중 변동폭(%)
             range_pct = ((last_h - last_l) / last_o * 100) if last_o > 0 else 0
 
             # 당일매매 적합도 스코어 계산
             score = 0
-            # 1) 거래량 점수 (최대 50점)
+
+            # 1) 추세 필터 (5일 이동평균선) - 하락 추세 강하게 감점
+            if is_above_ma5:
+                score += 15
+            else:
+                score -= 25
+
+            # 2) 거래량 점수 (최대 50점)
             if vol_ratio >= 2.0:
                 score += 50
             elif vol_ratio >= 1.5:
@@ -130,7 +141,7 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
             elif vol_ratio >= 0.9:
                 score += 15
 
-            # 2) 장중 변동성(탄력) 점수 (최대 30점)
+            # 3) 장중 변동성(탄력) 점수 (최대 30점)
             if range_pct >= 4.0:
                 score += 30
             elif range_pct >= 2.5:
@@ -138,15 +149,15 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
             elif range_pct >= 1.5:
                 score += 10
 
-            # 3) 전일 등락률 모멘텀 & 과열 방지 (최대 20점)
+            # 4) 전일 등락률 모멘텀 & 과열 방지
             if -1.0 <= pct <= 6.0:
                 score += 20
             elif 6.0 < pct <= 12.0:
                 score += 10
             elif pct > 12.0:
-                score -= 10  # 과열 갭하락 주의
+                score -= 10
 
-            # 4) 미국 최강 TOP 2 섹터 가점
+            # 5) 미국 최강 TOP 2 섹터 가점
             if is_top2_sector:
                 score += 15
 
@@ -154,8 +165,9 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
             if vol_ratio >= 1.2:
                 vol_tag += "🔥"
 
-            # 간단한 장전 대응 전략 태그
-            if pct >= 7.0:
+            if not is_above_ma5:
+                tip = "하락추세·관망"
+            elif pct >= 7.0:
                 tip = "과열주의·눌림목"
             elif vol_ratio >= 1.5 and pct > 0:
                 tip = "시초가돌파·수급강함"
@@ -172,9 +184,10 @@ def get_kr_stock_info(stock_name, sector_name="", is_top2_sector=False):
                 "change_pct": round(pct, 2),
                 "vol_ratio": round(vol_ratio, 2),
                 "range_pct": round(range_pct, 2),
+                "above_ma5": is_above_ma5,
                 "score": score,
                 "tip": tip,
-                "text": f"{stock_name} (전일 {pct:+.2f}% | {vol_tag})"
+                "text": f"{stock_name} (전일 {pct:+.2f}% | {vol_tag} | {ma5_tag})"
             }
     except Exception:
         pass
@@ -222,14 +235,16 @@ def main():
                 stock_list.append({"name": stock, "text": stock})
         sector_stock_map[sector_name] = stock_list
 
-    # 당일매매 TOP 5 종목 선정 (점수 높은 순 -> 거래량 배수 높은 순)
+    # 5일선 위 종목을 우선으로 TOP 5 선정
+    above_ma5_stocks = [s for s in all_stock_infos if s.get("above_ma5")]
+    candidates = above_ma5_stocks if len(above_ma5_stocks) >= 5 else all_stock_infos
+
     daytrade_picks = sorted(
-        all_stock_infos,
+        candidates,
         key=lambda x: (x["score"], x["vol_ratio"]),
         reverse=True
     )[:5]
 
-    # TOP 2 섹터 상세 정보 구성
     top2_details = []
     for s in top2:
         top2_details.append({
@@ -237,7 +252,7 @@ def main():
             "stock_details": sector_stock_map.get(s["sector"], [])[:5]
         })
 
-    # 4. JSON 저장 (기존 호환성 유지 + daytrade_picks 추가)
+    # 4. JSON 저장
     with open("latest_briefing.json", "w", encoding="utf-8") as f:
         json.dump(
             {
@@ -264,10 +279,11 @@ def main():
 
     lines.append("")
     lines.append("⚡ 오늘의 당일매매 추천 TOP 5:")
-    lines.append("(거래량·변동성·미국 섹터 가점 기준)")
+    lines.append("(5일선 추세·거래량·변동성 기준)")
     for idx, p in enumerate(daytrade_picks, 1):
+        ma_icon = "✅" if p.get("above_ma5") else "⚠️"
         lines.append(
-            f"  {idx}. {p['name']} [{p['sector']}]"
+            f"  {idx}. {p['name']} [{p['sector']}] {ma_icon}"
         )
         lines.append(
             f"     └ 전일 {p['change_pct']:+.2f}% | 거래 {p['vol_ratio']:.1f}배 | 변동폭 {p['range_pct']:.1f}% → {p['tip']}"
