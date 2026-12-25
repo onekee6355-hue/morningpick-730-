@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 07:58",
+  "updated_at": "2026-12-25 09:12",
   "macro": [
     {
       "name": "나스닥 선물",
@@ -10,8 +10,8 @@
     {
       "name": "원/달러 환율",
       "ticker": "KRW=X",
-      "value": 1332.98,
-      "change_pct": -0.25
+      "value": 1333.7,
+      "change_pct": -0.19
     },
     {
       "name": "VIX(공포지수)",
