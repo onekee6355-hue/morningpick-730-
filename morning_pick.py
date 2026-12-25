@@ -8,31 +8,76 @@ TG_TOKEN = os.environ.get("TG_TOKEN", "")
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "")
 
 KR_TICKER_MAP = {
+    # 1. 반도체 (8)
     "SK하이닉스": "000660.KS",
     "삼성전자": "005930.KS",
     "한미반도체": "042700.KS",
     "리노공업": "058470.KQ",
     "이수페타시스": "007660.KS",
+    "주성엔지니어링": "036930.KQ",
+    "HPSP": "403870.KQ",
+    "테크윙": "089030.KQ",
+    # 2. 전력기기/인프라 (8)
     "HD현대일렉트릭": "267260.KS",
     "효성중공업": "298040.KS",
     "LS ELECTRIC": "010120.KS",
     "산일전기": "062040.KS",
     "제룡전기": "033100.KQ",
+    "비에이치아이": "083650.KQ",
+    "두산에너빌리티": "034020.KS",
+    "일진전기": "103590.KS",
+    # 3. 방산/우주항공 (5)
+    "한화에어로스페이스": "012450.KS",
+    "LIG넥스원": "079550.KS",
+    "현대로템": "064350.KS",
+    "한국항공우주": "047810.KS",
+    "풍산": "103140.KS",
+    # 4. 조선/해운 (5)
+    "HD현대중공업": "329180.KS",
+    "삼성중공업": "010140.KS",
+    "한화오션": "042660.KS",
+    "HMM": "011200.KS",
+    "HD한국조선해양": "009540.KS",
+    # 5. 제약/바이오 (7)
     "삼성바이오로직스": "207940.KS",
     "셀트리온": "068270.KS",
     "알테오젠": "196170.KQ",
     "유한양행": "000100.KS",
     "리가켐바이오": "141080.KQ",
+    "한미약품": "128940.KS",
+    "동구바이오제약": "006620.KQ",
+    # 6. 화장품/소비재 (6)
     "코스맥스": "192820.KS",
     "아모레퍼시픽": "090430.KS",
     "한국콜마": "161890.KS",
     "실리콘투": "257720.KQ",
     "에이피알": "278470.KS",
+    "브이티": "018290.KQ",
+    # 7. 2차전지/소재 (6)
     "LG에너지솔루션": "373220.KS",
     "에코프로비엠": "247540.KQ",
     "포스코퓨처엠": "003670.KS",
     "엘앤에프": "066970.KS",
     "삼성SDI": "006400.KS",
+    "POSCO홀딩스": "005490.KS",
+    # 8. AI/SW·로봇 (5)
+    "현대오토에버": "307950.KS",
+    "HS효성첨단소재": "298050.KS",
+    "NAVER": "035420.KS",
+    "카카오": "035720.KS",
+    "레인보우로보틱스": "277810.KQ",
+    # 9. 금융/밸류업 (5)
+    "KB금융": "105560.KS",
+    "신한지주": "055550.KS",
+    "하나금융지주": "086790.KS",
+    "메리츠금융지주": "138040.KS",
+    "삼성화재": "000810.KS",
+    # 10. 자동차/모빌리티 (5)
+    "현대차": "005380.KS",
+    "기아": "000270.KS",
+    "현대모비스": "012330.KS",
+    "에스엘": "005850.KS",
+    "화신": "010690.KS",
 }
 
 SECTOR_MAP = {
@@ -44,6 +89,9 @@ SECTOR_MAP = {
             "한미반도체",
             "리노공업",
             "이수페타시스",
+            "주성엔지니어링",
+            "HPSP",
+            "테크윙",
         ],
     },
     "전력기기/인프라": {
@@ -54,6 +102,29 @@ SECTOR_MAP = {
             "LS ELECTRIC",
             "산일전기",
             "제룡전기",
+            "비에이치아이",
+            "두산에너빌리티",
+            "일진전기",
+        ],
+    },
+    "방산/우주항공": {
+        "us_ticker": "ITA",
+        "kr_stocks": [
+            "한화에어로스페이스",
+            "LIG넥스원",
+            "현대로템",
+            "한국항공우주",
+            "풍산",
+        ],
+    },
+    "조선/해운": {
+        "us_ticker": "SEA",
+        "kr_stocks": [
+            "HD현대중공업",
+            "삼성중공업",
+            "한화오션",
+            "HMM",
+            "HD한국조선해양",
         ],
     },
     "제약/바이오": {
@@ -64,6 +135,8 @@ SECTOR_MAP = {
             "알테오젠",
             "유한양행",
             "리가켐바이오",
+            "한미약품",
+            "동구바이오제약",
         ],
     },
     "화장품/소비재": {
@@ -74,9 +147,10 @@ SECTOR_MAP = {
             "한국콜마",
             "실리콘투",
             "에이피알",
+            "브이티",
         ],
     },
-    "2차전지/전기차": {
+    "2차전지/소재": {
         "us_ticker": "LIT",
         "kr_stocks": [
             "LG에너지솔루션",
@@ -84,7 +158,32 @@ SECTOR_MAP = {
             "포스코퓨처엠",
             "엘앤에프",
             "삼성SDI",
+            "POSCO홀딩스",
         ],
+    },
+    "AI/SW·로봇": {
+        "us_ticker": "QQQ",
+        "kr_stocks": [
+            "현대오토에버",
+            "HS효성첨단소재",
+            "NAVER",
+            "카카오",
+            "레인보우로보틱스",
+        ],
+    },
+    "금융/밸류업": {
+        "us_ticker": "XLF",
+        "kr_stocks": [
+            "KB금융",
+            "신한지주",
+            "하나금융지주",
+            "메리츠금융지주",
+            "삼성화재",
+        ],
+    },
+    "자동차/모빌리티": {
+        "us_ticker": "CARZ",
+        "kr_stocks": ["현대차", "기아", "현대모비스", "에스엘", "화신"],
     },
 }
 
@@ -244,23 +343,26 @@ def main():
   # 2. 미국 섹터 등락률
   results = []
   for sector_name, info in SECTOR_MAP.items():
-    data = yf.Ticker(info["us_ticker"]).history(period="5d")
-    if len(data) >= 2:
-      prev_c = float(data["Close"].iloc[-2])
-      last_c = float(data["Close"].iloc[-1])
-      pct = ((last_c - prev_c) / prev_c) * 100
-      results.append({
-          "sector": sector_name,
-          "us_ticker": info["us_ticker"],
-          "change_pct": round(pct, 2),
-          "kr_stocks": info["kr_stocks"],
-      })
+    try:
+      data = yf.Ticker(info["us_ticker"]).history(period="5d")
+      if len(data) >= 2:
+        prev_c = float(data["Close"].iloc[-2])
+        last_c = float(data["Close"].iloc[-1])
+        pct = ((last_c - prev_c) / prev_c) * 100
+        results.append({
+            "sector": sector_name,
+            "us_ticker": info["us_ticker"],
+            "change_pct": round(pct, 2),
+            "kr_stocks": info["kr_stocks"],
+        })
+    except Exception:
+      pass
 
   results.sort(key=lambda x: x["change_pct"], reverse=True)
   top2 = results[:2]
   top2_names = {s["sector"] for s in top2}
 
-  # 3. 전체 25개 종목 분석 & TOP 5 선정
+  # 3. 전체 60개 종목 분석 & TOP 5 선정
   all_stock_infos = []
   sector_stock_map = {}
 
@@ -298,7 +400,7 @@ def main():
             "macro": macro_data,
             "daytrade_picks": daytrade_picks,
             "sectors": results,
-            "top_sector": top2[0],
+            "top_sector": top2[0] if top2 else {},
             "top_sectors": top2_details,
         },
         f,
@@ -330,7 +432,7 @@ def main():
       "────────────────────",
       f"🌐 {macro_one_line}",
       "",
-      "⚡ 오늘의 단타 TOP 5",
+      "⚡ 오늘의 단타 TOP 5 (60종목 스캔)",
       "────────────────────",
   ]
 
