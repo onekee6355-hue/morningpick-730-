@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-25 09:15",
+  "updated_at": "2026-12-28 07:51",
   "macro": [
     {
       "name": "나스닥 선물",
       "ticker": "NQ=F",
-      "value": 28272.5,
-      "change_pct": 0.46
+      "value": 28246.5,
+      "change_pct": 0.37
     },
     {
       "name": "원/달러 환율",
       "ticker": "KRW=X",
-      "value": 1333.7,
-      "change_pct": -0.19
+      "value": 1333.15,
+      "change_pct": -0.23
     },
     {
       "name": "VIX(공포지수)",
@@ -135,6 +135,18 @@
       ]
     },
     {
+      "sector": "조선/해운",
+      "us_ticker": "SEA",
+      "change_pct": 0.73,
+      "kr_stocks": [
+        "HD현대중공업",
+        "삼성중공업",
+        "한화오션",
+        "HMM",
+        "HD한국조선해양"
+      ]
+    },
+    {
       "sector": "방산/우주항공",
       "us_ticker": "ITA",
       "change_pct": 0.72,
@@ -224,18 +236,6 @@
         "주성엔지니어링",
         "HPSP",
         "테크윙"
-      ]
-    },
-    {
-      "sector": "조선/해운",
-      "us_ticker": "SEA",
-      "change_pct": -8.74,
-      "kr_stocks": [
-        "HD현대중공업",
-        "삼성중공업",
-        "한화오션",
-        "HMM",
-        "HD한국조선해양"
       ]
     }
   ],
